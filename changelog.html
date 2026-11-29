@@ -39,6 +39,13 @@
   <div class="narrow">
     <h1>Changelog</h1>
 <p>What changes for people using Linkwright for Jira, newest first.</p>
+<h2 id="29-november-2026-version-229">29 November 2026 — version 2.29</h2>
+<ul>
+<li><strong>Platform storage slowdowns.</strong> On 29 November, from 18:37 to 19:40 UTC, Forge’s key-value storage answered errors after
+about a minute per call. Linkwright already had a fallback for each of those calls, but the waits added up and 5 of 13
+scheduled reconciliations stopped before finishing (the next ones caught up; no link was lost). Each such call now gives up
+after 10 seconds and uses its fallback, so a reconciliation keeps running during that kind of incident.</li>
+</ul>
 <h2 id="16-november-2026-version-228">16 November 2026 — version 2.28</h2>
 <ul>
 <li><strong>Pre-production environments.</strong> A GitHub environment named <code>preprod</code> or <code>pre-prod</code> was sent to Jira as Production,
