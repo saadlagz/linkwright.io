@@ -39,6 +39,13 @@
   <div class="narrow">
     <h1>Changelog</h1>
 <p>What changes for people using Linkwright for Jira, newest first.</p>
+<h2 id="1-december-2026-version-230">1 December 2026 — version 2.30</h2>
+<ul>
+<li><strong>Brief storage errors.</strong> On 1 December at 06:11 UTC, one read from Forge’s database answered “502 Bad Gateway” and the
+scheduled reconciliation running at that moment stopped (the next one, five minutes later, was complete; no link was lost).
+A read that meets that kind of gateway error is now tried once more after half a second. Writes are never retried, since
+such an error does not say whether the write happened.</li>
+</ul>
 <h2 id="29-november-2026-version-229">29 November 2026 — version 2.29</h2>
 <ul>
 <li><strong>Platform storage slowdowns.</strong> On 29 November, from 18:37 to 19:40 UTC, Forge’s key-value storage answered errors after
